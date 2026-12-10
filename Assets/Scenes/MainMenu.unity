@@ -1312,6 +1312,7 @@ GameObject:
   - component: {fileID: 1516564866}
   - component: {fileID: 1516564865}
   - component: {fileID: 1516564864}
+  - component: {fileID: 1516564868}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -1406,6 +1407,23 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1516564868
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1516564863}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0a4a000030a51f4185acdcb47377378, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MainMenuAnimations
+  gameTitle: {fileID: 443008947}
+  menuButtons:
+  - {fileID: 420979654}
+  - {fileID: 1447552990}
+  - {fileID: 1121172296}
 --- !u!1 &1937226277
 GameObject:
   m_ObjectHideFlags: 0
