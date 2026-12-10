@@ -25,12 +25,19 @@ Player Experience: The UI helps players easily understand their score, remaining
 
 5. Style Guide
 Colour Palette:
-Colour	Hex Code	Usage
-Soft Lavender	#E8D8FF	Main background
-Pastel Purple	#C9B5F5	Primary buttons and UI elements
-Pastel Pink	#F6BFD5	Secondary elements and life indicators
-Soft Yellow	#FFE39A	Stars and score highlights
-Dark Purple	#51466B	Text and outlines
++----------------+----------+---------------------------------------------+
+| Colour         | Hex Code | Usage                                       |
++----------------+----------+---------------------------------------------+
+| Soft Lavender  | #E8D8FF  | Main background                             |
++----------------+----------+---------------------------------------------+
+| Pastel Purple  | #C9B5F5  | Primary buttons and UI elements             |
++----------------+----------+---------------------------------------------+
+| Pastel Pink    | #F6BFD5  | Secondary elements and life indicators      |
++----------------+----------+---------------------------------------------+
+| Soft Yellow    | #FFE39A  | Stars and score highlights                  |
++----------------+----------+---------------------------------------------+
+| Dark Purple    | #51466B  | Text and outlines                           |
++----------------+----------+---------------------------------------------+
 Typography:
 •	Headings: Fredoka
 •	Body Text: Nunito
@@ -50,13 +57,23 @@ General Style: The overall design will be cute, playful and friendly, using soft
 
 
 6. Screen List
-Screen	Main Elements	Navigation
-Splash Screen	STARRY logo, loading bar	Main Menu
-Main Menu	Game title, Play button, Settings button, Quit button	Game, Settings
-Settings	Volume slider, Music toggle, Quality dropdown, Back button	Main Menu
-Game HUD	Player character, falling stars, score (0/15), lives (3/3), Pause button	Pause, Win / Game Over
-Pause Menu	Resume button, Settings button, Main Menu button	Game, Settings, Main Menu
-Win / Game Over	Result message, final score, Restart button, Main Menu button	Game, Main Menu
++----------------+------------------------------------------------------+--------------------------+
+| Screen         | Main Elements                                        | Navigation               |
++----------------+------------------------------------------------------+--------------------------+
+| Splash Screen  | STARRY logo, loading bar                             | Main Menu                |
++----------------+------------------------------------------------------+--------------------------+
+| Main Menu      | Game title, Play, Settings, Quit buttons             | Game, Settings            |
++----------------+------------------------------------------------------+--------------------------+
+| Settings       | Volume slider, Music toggle, Quality dropdown, Back  | Main Menu                |
++----------------+------------------------------------------------------+--------------------------+
+| Game HUD       | Player, falling stars, score (0/15), lives (3/3),    | Pause, Win / Game Over   |
+|                | Pause button                                         |                          |
++----------------+------------------------------------------------------+--------------------------+
+| Pause Menu     | Resume, Settings, Main Menu buttons                  | Game, Settings, Main Menu|
++----------------+------------------------------------------------------+--------------------------+
+| Win / Game     | Result message, final score, Restart, Main Menu      | Game, Main Menu          |
+| Over            | buttons                                              |                          |
++----------------+------------------------------------------------------+--------------------------+
 Screen Details:
 •	Splash Screen: Displays the STARRY logo and a loading animation before opening the Main Menu.
 •	Main Menu: Allows the player to start the game, open Settings or quit.
@@ -99,14 +116,17 @@ Import Settings:
 •	Create TextMeshPro font assets with the required characters.
 8. Juice List
 The following animations will make STARRY more playful and responsive.
-Element	Effect	Trigger	DOTween Method	Status
-Main Menu Buttons	Punch Scale	When clicked	DOPunchScale()	Done
-Main Menu Title	Breathing Animation	Continuous loop	DOScale() + SetLoops()	Done
-Falling Stars	Small Rotation and Scale Animation	While falling	DORotate() + DOScale()	Planned
-Star Collection Feedback	Pop Animation	When a star is collected	DOPunchScale()	Planned
-Life Indicator	Shake Animation	When a star is missed	DOShakePosition()	Planned
-Score Text	Pop Animation	When the score increases	DOPunchScale()	Planned
-Win / Game Over Panel	Scale and Fade In	When the game ends	DOScale() + DOFade()	Planned
++----------------------------+----------------------------------+------------------------------+-----------------------------+----------+
+| Element                    | Effect                           | Trigger                      | DOTween Method              | Status   |
++----------------------------+----------------------------------+------------------------------+-----------------------------+----------+
+| Main Menu Buttons          | Punch Scale                      | When clicked                 | DOPunchScale()              | Done     |
+| Main Menu Title            | Breathing Animation              | Continuous loop              | DOScale() + SetLoops()      | Done     |
+| Falling Stars               | Small Rotation and Scale         | While falling                 | DORotate() + DOScale()      | Planned  |
+| Star Collection Feedback   | Pop Animation                    | When a star is collected     | DOPunchScale()              | Planned  |
+| Life Indicator             | Shake Animation                  | When a star is missed        | DOShakePosition()           | Planned  |
+| Score Text                 | Pop Animation                    | When the score increases     | DOPunchScale()              | Planned  |
+| Win / Game Over Panel      | Scale and Fade In                | When the game ends           | DOScale() + DOFade()        | Planned  |
++----------------------------+----------------------------------+------------------------------+-----------------------------+----------+
 Animation Details:
 •	Main Menu Buttons: Buttons will slightly punch when clicked to provide visual feedback.
 •	Main Menu Title: The STARRY title will slowly scale up and down in a continuous breathing animation.
