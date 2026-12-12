@@ -57,33 +57,25 @@ General Style: The overall design will be cute, playful and friendly, using soft
 
 
 6. Screen List
-+----------------+------------------------------------------------------+--------------------------+
-| Screen         | Main Elements                                        | Navigation               |
-+----------------+------------------------------------------------------+--------------------------+
-| Splash Screen  | STARRY logo, loading bar                             | Main Menu                |
-+----------------+------------------------------------------------------+--------------------------+
-| Main Menu      | Game title, Play, Settings, Quit buttons             | Game, Settings            |
-+----------------+------------------------------------------------------+--------------------------+
-| Settings       | Volume slider, Music toggle, Quality dropdown, Back  | Main Menu                |
-+----------------+------------------------------------------------------+--------------------------+
-| Game HUD       | Player, falling stars, score (0/15), lives (3/3),    | Pause, Win / Game Over   |
-|                | Pause button                                         |                          |
-+----------------+------------------------------------------------------+--------------------------+
-| Pause Menu     | Resume, Settings, Main Menu buttons                  | Game, Settings, Main Menu|
-+----------------+------------------------------------------------------+--------------------------+
-| Win / Game     | Result message, final score, Restart, Main Menu      | Game, Main Menu          |
-| Over            | buttons                                              |                          |
-+----------------+------------------------------------------------------+--------------------------+
++----------------+------------------------------------------------------+--------------------------+----------+
+| Screen         | Main Elements                                        | Navigation               | Status   |
++----------------+------------------------------------------------------+--------------------------+----------+
+| Splash Screen  | STARRY logo, loading bar                             | Main Menu                | Done     |
+| Main Menu      | Game title, Play, Settings, Quit buttons             | Game, Settings           | Done     |
+| Settings       | Volume slider, Music toggle, Quality dropdown, Back  | Main Menu                | Done     |
+| Game HUD       | Player, falling stars, score (0/15), lives (3/3),    | Pause, Win / Game Over   | Planned  |
+|                | Pause button                                         |                          |          |
+| Pause Menu     | Resume, Settings, Main Menu buttons                  | Game, Settings, Main Menu| Planned  |
+| Win / Game     | Result message, final score, Restart, Main Menu      | Game, Main Menu          | Planned  |
+| Over           | buttons                                              |                          |          |
++----------------+------------------------------------------------------+--------------------------+----------+
 Screen Details:
-•	Splash Screen: Displays the STARRY logo and a loading animation before opening the Main Menu.
-•	Main Menu: Allows the player to start the game, open Settings or quit.
-•	Settings: Allows the player to adjust music and sound effects.
-•	Game HUD: Displays the current score and remaining lives. The player collects 15 falling stars by moving left and right.
-•	Pause Menu: Allows the player to resume the game, open Settings or return to the Main Menu.
-•	Win / Game Over: Displays the final result. The player wins when all 15 stars have finished falling and at least one life remains. The player loses when all three lives are lost.
-
-
-
+• Splash Screen: Displays the STARRY logo with a scale and fade animation. A loading bar fills before automatically transitioning to the Main Menu.
+• Main Menu: Allows the player to start the game, open Settings or quit. The title has a breathing animation and buttons have punch animations when clicked.
+• Settings: Allows the player to adjust the music volume, turn background music on or off, and select the quality level. The panel opens and closes with scale and fade animations.
+• Game HUD: Displays the current score and remaining lives. The player collects 15 falling stars by moving left and right.
+• Pause Menu: Allows the player to resume the game, open Settings or return to the Main Menu.
+• Win / Game Over: Displays the final result. The player wins when all 15 stars have finished falling and at least one life remains. The player loses when all three lives are lost.
 
 
 7. Project Structure
@@ -116,17 +108,23 @@ Import Settings:
 •	Create TextMeshPro font assets with the required characters.
 8. Juice List
 The following animations will make STARRY more playful and responsive.
-+----------------------------+----------------------------------+------------------------------+-----------------------------+----------+
-| Element                    | Effect                           | Trigger                      | DOTween Method              | Status   |
-+----------------------------+----------------------------------+------------------------------+-----------------------------+----------+
-| Main Menu Buttons          | Punch Scale                      | When clicked                 | DOPunchScale()              | Done     |
-| Main Menu Title            | Breathing Animation              | Continuous loop              | DOScale() + SetLoops()      | Done     |
-| Falling Stars               | Small Rotation and Scale         | While falling                 | DORotate() + DOScale()      | Planned  |
-| Star Collection Feedback   | Pop Animation                    | When a star is collected     | DOPunchScale()              | Planned  |
-| Life Indicator             | Shake Animation                  | When a star is missed        | DOShakePosition()           | Planned  |
-| Score Text                 | Pop Animation                    | When the score increases     | DOPunchScale()              | Planned  |
-| Win / Game Over Panel      | Scale and Fade In                | When the game ends           | DOScale() + DOFade()        | Planned  |
-+----------------------------+----------------------------------+------------------------------+-----------------------------+----------+
+
+| Element | Effect | Trigger | DOTween Method | Status |
+|---|---|---|---|---|
+| Main Menu Buttons | Punch Scale | When clicked | DOPunchScale() | Done |
+| Main Menu Title | Breathing Animation | Continuous loop | DOScale() + SetLoops() | Done |
+| Splash Logo | Scale and Fade In | When Splash starts | DOScale() + DOFade() | Done |
+| Loading Bar | Fill Animation | During loading | DOFillAmount() | Done |
+| Loading Text | Fade Pulse | Continuous loop | DOFade() + SetLoops() | Done |
+| Splash Screen | Fade Out | When loading is complete | DOFade() | Done |
+| Settings Panel | Pop and Fade In | When Settings opens | DOScale() + DOFade() | Done |
+| Settings Panel | Scale and Fade Out | When Back is clicked | DOScale() + DOFade() | Done |
+| Falling Stars | Small Rotation and Scale | While falling | DORotate() + DOScale() | Planned |
+| Star Collection Feedback | Pop Animation | When a star is collected | DOPunchScale() | Planned |
+| Life Indicator | Shake Animation | When a star is missed | DOShakePosition() | Planned |
+| Score Text | Pop Animation | When the score increases | DOPunchScale() | Planned |
+| Win / Game Over Panel | Scale and Fade In | When the game ends | DOScale() + DOFade() | Planned | 
+
 Animation Details:
 •	Main Menu Buttons: Buttons will slightly punch when clicked to provide visual feedback.
 •	Main Menu Title: The STARRY title will slowly scale up and down in a continuous breathing animation.
@@ -136,7 +134,7 @@ Animation Details:
 •	Score Text: The score will briefly pop when it increases.
 •	Win / Game Over Panel: The result panel will appear with scale and fade animations.
 The main menu button and title animations will be implemented during Milestone 1. The remaining effects are planned for later development.
-9. Playtest
+10. Playtest
 (Filled in class on 17 December.)
 - Tester: [name]
 - What confused them:
@@ -153,4 +151,6 @@ Plugin
 DOTween by Demigiant – Used for UI animations.
 Website: https://dotween.demigiant.com/
 License: https://dotween.demigiant.com/license.php
+Audio
+Background Music: Puzzle & Casual Game Music – Pixabay.
 
