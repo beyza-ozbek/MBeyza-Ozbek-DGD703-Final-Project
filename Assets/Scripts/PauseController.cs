@@ -5,6 +5,23 @@ public class PauseController : MonoBehaviour
 {
     public GameObject pausePanel;
 
+
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            if (pausePanel.activeSelf)
+            {
+                pausePanel.SetActive(false);
+                Time.timeScale = 1f;
+            }
+            else
+            {
+                PauseGame();
+            }
+        }
+    }
+
     public void PauseGame()
     {
         pausePanel.SetActive(true);
