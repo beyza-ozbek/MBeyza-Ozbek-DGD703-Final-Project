@@ -63,9 +63,9 @@ General Style: The overall design will be cute, playful and friendly, using soft
 | Splash Screen  | STARRY logo, loading bar                             | Main Menu                | Done     |
 | Main Menu      | Game title, Play, Settings, Quit buttons             | Game, Settings           | Done     |
 | Settings       | Volume slider, Music toggle, Quality dropdown, Back  | Main Menu                | Done     |
-| Game HUD       | Player, falling stars, score (0/15), lives (3/3),    | Pause, Win / Game Over   | Planned  |
+| Game HUD       | Player, falling stars, score (0/15), lives (3/3),    | Pause, Win / Game Over   | Done |
 |                | Pause button                                         |                          |          |
-| Pause Menu     | Resume, Settings, Main Menu buttons                  | Game, Settings, Main Menu| Planned  |
+| Pause Menu     | Resume, Settings, Main Menu buttons                  | Game, Settings, Main Menu| Done  |
 | Win / Game     | Result message, final score, Restart, Main Menu      | Game, Main Menu          | Planned  |
 | Over           | buttons                                              |                          |          |
 +----------------+------------------------------------------------------+--------------------------+----------+
@@ -136,10 +136,10 @@ Animation Details:
 The main menu button and title animations will be implemented during Milestone 1. The remaining effects are planned for later development.
 10. Playtest
 (Filled in class on 17 December.)
-- Tester: [name]
-- What confused them:
-- What they liked:
-- What I changed after the test:
+- Tester: Miraç Kahraman, Feyza Ergün, Sıla Yalçın
+- What confused them: They said that I could make the game even more challenging and that the animations needed to be improved.
+- What they liked: Colors of game
+- What I changed after the test: Since my priority is the UI, I haven’t made the game difficult. I plan to enhance the animations with the help of AI once the game is finished, provided I have time left.
 10. AI Use
 ChatGPT was used as a support tool during the development process. It helped with understanding certain features in Unity and resolving technical issues.
 11. Credits & Licences
