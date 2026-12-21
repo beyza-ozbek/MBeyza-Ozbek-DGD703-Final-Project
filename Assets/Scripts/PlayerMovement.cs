@@ -17,13 +17,8 @@ public class PlayerMovement : MonoBehaviour
 
     void Start()
     {
+        // the basket always keeps the size it starts with
         baseScale = transform.localScale;
-
-        // little idle bounce so the catcher feels alive
-        transform.DOScaleY(baseScale.y * 1.05f, 0.6f)
-            .SetEase(Ease.InOutSine)
-            .SetLoops(-1, LoopType.Yoyo)
-            .SetId("PlayerIdle");
     }
 
     void Update()
@@ -39,8 +34,10 @@ public class PlayerMovement : MonoBehaviour
         if (horizontal != lastHorizontal && horizontal != 0f && Time.timeScale > 0f)
         {
             DOTween.Kill("PlayerSquash");
+            transform.localScale = baseScale;
             transform.DOPunchScale(new Vector3(stretchAmount, -stretchAmount, 0f), 0.25f, 6, 0.5f)
-                .SetId("PlayerSquash");
+                .SetId("PlayerSquash")
+                .OnKill(() => { if (this != null) transform.localScale = baseScale; });
         }
         lastHorizontal = horizontal;
     }
@@ -54,11 +51,6 @@ public class PlayerMovement : MonoBehaviour
 
             scoreManager.AddScore();
 
-            // happy catch bounce
-            DOTween.Kill("PlayerSquash");
-            transform.DOPunchScale(new Vector3(0.25f, 0.25f, 0f), 0.3f, 8, 0.6f)
-                .SetId("PlayerSquash");
-
             if (star != null)
                 star.Collect(scoreManager.scoreText);
             else
@@ -68,7 +60,6 @@ public class PlayerMovement : MonoBehaviour
 
     void OnDestroy()
     {
-        DOTween.Kill("PlayerIdle");
         DOTween.Kill("PlayerSquash");
     }
 }
