@@ -13,6 +13,7 @@ public static class JuiceBootstrap
     static void Init()
     {
         DOTween.Init().SetCapacity(500, 100);
+        JuiceFX.ResetSceneLoading();
         SceneManager.sceneLoaded -= OnSceneLoaded;
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
@@ -28,6 +29,7 @@ public static class JuiceBootstrap
 
         AddUIJuice();
         AddBackground(s);
+        StylePanels(s);
     }
 
     static void AddUIJuice()
@@ -61,10 +63,21 @@ public static class JuiceBootstrap
         foreach (Canvas canvas in Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None))
         {
             if (!canvas.isRootCanvas) continue;
-            Transform bg = canvas.transform.Find("Background");
-            if (bg == null) continue;
-            Image img = bg.GetComponent<Image>();
-            if (img != null && img.sprite == null) img.enabled = false;
+            foreach (Transform child in canvas.transform)
+            {
+                if (child.name.ToLower() != "background") continue;
+                Image img = child.GetComponent<Image>();
+                if (img != null && img.sprite == null) img.enabled = false;
+            }
+        }
+    }
+
+    static void StylePanels(JuiceSettings s)
+    {
+        foreach (RectTransform rt in Object.FindObjectsByType<RectTransform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (SettingsPanelStyle.IsSettingsPanel(rt.name))
+                SettingsPanelStyle.Apply(rt, s);
         }
     }
 }

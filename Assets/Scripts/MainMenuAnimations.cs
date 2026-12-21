@@ -42,21 +42,6 @@ public class MainMenuAnimations : MonoBehaviour
             rt.DOAnchorPos(pos, 0.5f).SetDelay(delay).SetEase(Ease.OutBack);
             rt.DOScale(1f, 0.5f).SetDelay(delay).SetEase(Ease.OutBack);
         }
-
-        // Button punch animations
-        foreach (Button button in menuButtons)
-        {
-            button.onClick.AddListener(() =>
-            {
-                button.transform.DOKill();
-                button.transform.localScale = Vector3.one;
-                button.transform.DOPunchScale(
-                    Vector3.one * 0.12f,
-                    0.25f,
-                    8,
-                    0.8f
-                );
-            });
-        }
+        // (click punch + sound are handled by UIJuice / the button's own controller)
     }
 }

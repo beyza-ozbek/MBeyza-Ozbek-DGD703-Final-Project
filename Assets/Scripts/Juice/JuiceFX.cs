@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 using TMPro;
 using DG.Tweening;
 
@@ -15,7 +17,7 @@ public static class JuiceFX
         int i = 0;
         foreach (Transform child in panel)
         {
-            if (!child.gameObject.activeSelf) continue;
+            if (!child.gameObject.activeSelf || child.name == "TitleStar") continue;
             child.DOKill();
             Vector3 target = Vector3.one;
             child.localScale = Vector3.zero;
@@ -64,6 +66,94 @@ public static class JuiceFX
                 if (s != null && v > 0) SFX.Play(s.scoreTick, 0.6f, 1f + Mathf.Min(v, 30) * 0.02f);
             }
         }).SetEase(Ease.OutQuad).SetUpdate(true);
+    }
+
+    // ---------- Scene transitions ----------
+
+    static bool sceneLoading;
+    const string SceneFadeId = "StarrySceneFade";
+
+    public static void ResetSceneLoading()
+    {
+        sceneLoading = false;
+    }
+
+    // Punches the button that was just clicked (if any).
+    public static void PunchSelected()
+    {
+        EventSystem es = EventSystem.current;
+        GameObject selected = es != null ? es.currentSelectedGameObject : null;
+        if (selected == null) return;
+        Transform t = selected.transform;
+        t.DOKill();
+        t.localScale = Vector3.one;
+        t.DOPunchScale(Vector3.one * 0.15f, 0.3f, 5, 0.5f).SetUpdate(true);
+    }
+
+    // Pastel fade with a spinning star, then loads the scene. Never depends on other tweens finishing.
+    public static void LoadScene(string sceneName, float delay = 0.15f)
+    {
+        if (sceneLoading) return;
+        sceneLoading = true;
+
+        JuiceSettings s = JuiceSettings.I;
+
+        GameObject root = new GameObject("[SceneFade]");
+        Object.DontDestroyOnLoad(root);
+        Canvas canvas = root.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 999;
+        root.AddComponent<GraphicRaycaster>();
+
+        GameObject fadeGo = new GameObject("Fade", typeof(RectTransform));
+        fadeGo.transform.SetParent(root.transform, false);
+        RectTransform fadeRt = fadeGo.GetComponent<RectTransform>();
+        fadeRt.anchorMin = Vector2.zero;
+        fadeRt.anchorMax = Vector2.one;
+        fadeRt.offsetMin = Vector2.zero;
+        fadeRt.offsetMax = Vector2.zero;
+        Image fade = fadeGo.AddComponent<Image>();
+        Color c = s != null ? s.softLavender : new Color(0.91f, 0.85f, 1f);
+        c.a = 0f;
+        fade.color = c;
+
+        RectTransform star = null;
+        if (s != null && s.starSprites != null && s.starSprites.Length > 0)
+        {
+            GameObject starGo = new GameObject("Star", typeof(RectTransform));
+            starGo.transform.SetParent(root.transform, false);
+            star = starGo.GetComponent<RectTransform>();
+            star.sizeDelta = new Vector2(180f, 180f);
+            Image starImg = starGo.AddComponent<Image>();
+            starImg.sprite = s.starSprites[Random.Range(0, s.starSprites.Length)];
+            starImg.raycastTarget = false;
+            star.localScale = Vector3.zero;
+        }
+
+        Sequence seq = DOTween.Sequence().SetUpdate(true).SetLink(root).SetId(SceneFadeId);
+        seq.AppendInterval(delay);
+        seq.Append(fade.DOFade(1f, 0.35f));
+        if (star != null)
+        {
+            seq.Join(star.DOScale(1f, 0.4f).SetEase(Ease.OutBack));
+            seq.Join(star.DORotate(new Vector3(0, 0, -180f), 0.6f, RotateMode.FastBeyond360));
+        }
+        seq.AppendCallback(() =>
+        {
+            Time.timeScale = 1f;
+            // the old scene's looping tweens would otherwise keep pointing at destroyed objects
+            DOTween.KillAll(false, SceneFadeId);
+            SceneManager.LoadScene(sceneName);
+        });
+        seq.AppendInterval(0.15f);
+        seq.Append(fade.DOFade(0f, 0.45f));
+        if (star != null) seq.Join(star.DOScale(0f, 0.35f).SetEase(Ease.InBack));
+        seq.OnComplete(() =>
+        {
+            sceneLoading = false;
+            Object.Destroy(root);
+        });
+        seq.OnKill(() => sceneLoading = false);
     }
 
     // ---------- World ----------

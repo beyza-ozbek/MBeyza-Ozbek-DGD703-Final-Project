@@ -16,6 +16,9 @@ public class PauseController : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Escape))
         {
+            // game over / win screen is up: ESC shouldn't open pause on top of it
+            if (!pausePanel.activeSelf && Time.timeScale == 0f) return;
+
             JuiceSettings s = JuiceSettings.I;
             if (pausePanel.activeSelf)
             {
@@ -33,6 +36,7 @@ public class PauseController : MonoBehaviour
     public void PauseGame()
     {
         if (pausePanel.activeSelf) return;
+        if (Time.timeScale == 0f) return;   // game over / win already showing
 
         pausePanel.SetActive(true);
         Time.timeScale = 0f;
@@ -43,23 +47,23 @@ public class PauseController : MonoBehaviour
         JuiceFX.StaggerIn(pausePanel.transform, 0.05f, 0.07f);
     }
 
+    private bool closing;
+
     public void ResumeGame()
     {
-        RectTransform resumeButton = UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject.GetComponent<RectTransform>();
-
-        resumeButton.DOKill();
-        resumeButton.localScale = Vector3.one;
-
-        resumeButton.DOPunchScale(Vector3.one * 0.15f, 0.3f, 5, 0.5f)
-            .SetUpdate(true)
-            .OnComplete(ClosePanel);
+        if (closing) return;
+        JuiceFX.PunchSelected();
+        closing = true;
+        DOVirtual.DelayedCall(0.15f, ClosePanel, true);
     }
 
     void ClosePanel()
     {
         pauseCanvasGroup.DOKill();
+        closing = true;
         pauseCanvasGroup.DOFade(0f, 0.18f).SetUpdate(true).OnComplete(() =>
         {
+            closing = false;
             pausePanel.SetActive(false);
             pauseCanvasGroup.alpha = 1f;
             Time.timeScale = 1f;

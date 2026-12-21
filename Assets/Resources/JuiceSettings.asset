@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1730b88fcf24d1252ec2880252dfb19d, type: 3}
   m_Name: JuiceSettings
   m_EditorClassIdentifier: Assembly-CSharp::JuiceSettings
-  headingFont: {fileID: 11400000, guid: 4682731245cceff48a925f3d5dc86fcc, type: 2}
-  bodyFont: {fileID: 11400000, guid: 0dc8ca32863ecaf49aca688e3bb5acc5, type: 2}
+  headingFont: {fileID: 11400000, guid: e6df573260081f84ab462f024e8bcab9, type: 2}
+  bodyFont: {fileID: 11400000, guid: 5ab60cb3733947c4e9422a60b5db85ec, type: 2}
   softLavender: {r: 0.9098039, g: 0.8470588, b: 1, a: 1}
   pastelPurple: {r: 0.7882353, g: 0.7098039, b: 0.9607843, a: 1}
   pastelPink: {r: 0.9647059, g: 0.7490196, b: 0.8352941, a: 1}
