@@ -27,6 +27,7 @@ public class JuiceSettings : ScriptableObject
     [Header("Sprites")]
     public Sprite[] starSprites;
     public Color[] starTints;
+    public Sprite plainStar;
     public Sprite sparkle;
     public Sprite glowDot;
     public Sprite heartFull;

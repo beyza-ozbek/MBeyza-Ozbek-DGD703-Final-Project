@@ -30,6 +30,7 @@ public static class JuiceBootstrap
         AddUIJuice();
         AddBackground(s);
         StylePanels(s);
+        SceneDecor.Apply(scene.name, s);
     }
 
     static void AddUIJuice()

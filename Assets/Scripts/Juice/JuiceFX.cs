@@ -17,7 +17,7 @@ public static class JuiceFX
         int i = 0;
         foreach (Transform child in panel)
         {
-            if (!child.gameObject.activeSelf || child.name == "TitleStar") continue;
+            if (!child.gameObject.activeSelf || child.name == "TitleStar" || child.name.StartsWith("Deco")) continue;
             child.DOKill();
             Vector3 target = Vector3.one;
             child.localScale = Vector3.zero;

@@ -216,6 +216,7 @@ public class ScoreManager : MonoBehaviour
         sequence.Join(gameOverPanelTransform.DOShakeRotation(0.6f, new Vector3(0, 0, 6f), 12));
 
         JuiceFX.StaggerIn(gameOverPanelTransform, 0.25f, 0.08f);
+        SceneDecor.PlayRating(gameOverPanelTransform, score, totalStars, 0.7f);
         sequence.AppendCallback(() => JuiceFX.CountUp(finalScoreText, "YOUR SCORE: ", score, 0.6f + score * 0.03f));
     }
 
@@ -242,6 +243,7 @@ public class ScoreManager : MonoBehaviour
         );
 
         JuiceFX.StaggerIn(winPanelTransform, 0.25f, 0.08f);
+        SceneDecor.PlayRating(winPanelTransform, score, totalStars, 0.7f);
         sequence.AppendCallback(() => JuiceFX.CountUp(winFinalScoreText, "YOUR SCORE: ", score, 0.6f + score * 0.03f));
 
         // celebration sparkles across the screen
