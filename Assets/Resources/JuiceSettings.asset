@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1730b88fcf24d1252ec2880252dfb19d, type: 3}
+  m_Name: JuiceSettings
+  m_EditorClassIdentifier: Assembly-CSharp::JuiceSettings
+  headingFont: {fileID: 11400000, guid: 4682731245cceff48a925f3d5dc86fcc, type: 2}
+  bodyFont: {fileID: 11400000, guid: 0dc8ca32863ecaf49aca688e3bb5acc5, type: 2}
+  softLavender: {r: 0.9098039, g: 0.8470588, b: 1, a: 1}
+  pastelPurple: {r: 0.7882353, g: 0.7098039, b: 0.9607843, a: 1}
+  pastelPink: {r: 0.9647059, g: 0.7490196, b: 0.8352941, a: 1}
+  softYellow: {r: 1, g: 0.8901961, b: 0.6039216, a: 1}
+  darkPurple: {r: 0.3176471, g: 0.2745098, b: 0.4196078, a: 1}
+  starSprites:
+  - {fileID: 21300000, guid: 6897f0b8d56d2c2b7fb76801fb983905, type: 3}
+  - {fileID: 21300000, guid: 3527a097eaf549d50a1576bcda2ee58d, type: 3}
+  - {fileID: 21300000, guid: 2a56b54706c0071dec002cf6fce510e0, type: 3}
+  - {fileID: 21300000, guid: c10af1609dd59dfd5b79d05a803990ea, type: 3}
+  - {fileID: 21300000, guid: 75c11c7473e370a64b571431b8c65169, type: 3}
+  - {fileID: 21300000, guid: 705e430bb602ff61f1dc5ce44bede957, type: 3}
+  starTints:
+  - {r: 1, g: 0.6196078, b: 0.7686275, a: 1}
+  - {r: 0.4980392, g: 0.8470588, b: 0.9333333, a: 1}
+  - {r: 1, g: 0.8509804, b: 0.3529412, a: 1}
+  - {r: 0.5568627, g: 0.8980392, b: 0.6509804, a: 1}
+  - {r: 0.7176471, g: 0.6039216, b: 0.9490196, a: 1}
+  - {r: 1, g: 0.6823529, b: 0.3882353, a: 1}
+  sparkle: {fileID: 21300000, guid: be39f2a1e94f9d5af5cd9e7cf25cc0a9, type: 3}
+  glowDot: {fileID: 21300000, guid: 2ed7a5a03616af2b0bbed9cd51a6b169, type: 3}
+  heartFull: {fileID: 21300000, guid: ff53994abbbb91065afb10604210adc3, type: 3}
+  heartEmpty: {fileID: 21300000, guid: ca13b5639170047c1e4346de1320d6cf, type: 3}
+  backgroundPrefab: {fileID: 6110000000000000001, guid: 73278aaab53d404cb76540c87b71d243, type: 3}
+  buttonSounds:
+  - buttonName: PlayButton
+    clip: {fileID: 8300000, guid: 81a61868cb5cc7142421b8ede485b432, type: 3}
+  - buttonName: SettingsButton
+    clip: {fileID: 8300000, guid: c26f19db3bda24fbdf3ee4d3290dbc51, type: 3}
+  - buttonName: QuitButton
+    clip: {fileID: 8300000, guid: d3e6b28529afb83e78225b154c1d69bb, type: 3}
+  - buttonName: BackButton
+    clip: {fileID: 8300000, guid: 042632933c1a2905053bb4fb835cac11, type: 3}
+  - buttonName: GameBackButton
+    clip: {fileID: 8300000, guid: 26b317c20c869c3e1c45465d90c92fa9, type: 3}
+  - buttonName: PauseButton
+    clip: {fileID: 8300000, guid: c74a812934ee18a443405caccfe18031, type: 3}
+  - buttonName: ResumeButton
+    clip: {fileID: 8300000, guid: 069a0dd89113d84f95b12f0ebcf36797, type: 3}
+  - buttonName: RestartButton
+    clip: {fileID: 8300000, guid: f36d527c8a69f35524bcb11c148b4b47, type: 3}
+  - buttonName: MainMenuButton
+    clip: {fileID: 8300000, guid: 04bd37f4c0abfa43b4d5af8586ce9960, type: 3}
+  - buttonName: WinRestartButton
+    clip: {fileID: 8300000, guid: fca63b935df8bb9cc1030370f7eaf108, type: 3}
+  - buttonName: WinMainMenuButton
+    clip: {fileID: 8300000, guid: b634f9868854f9c0670aec2532826e4c, type: 3}
+  defaultClick: {fileID: 8300000, guid: 8f1c78dacbbf0fda063674028642f60e, type: 3}
+  hover: {fileID: 8300000, guid: bf3a611480183d4a71e187d50f431fcb, type: 3}
+  toggleOn: {fileID: 8300000, guid: eed7be2d5dec8a6c834edb81b8ef7169, type: 3}
+  toggleOff: {fileID: 8300000, guid: d7a83f228b3567ce1ee7d2c840236e03, type: 3}
+  sliderTick: {fileID: 8300000, guid: 81cb67d609c659471e2b1d4edea1107f, type: 3}
+  dropdown: {fileID: 8300000, guid: b376804c3e9f09b2e7a9c5cb1fa6a00c, type: 3}
+  panelOpen: {fileID: 8300000, guid: 99cdb92ccf15780ba9b157b4b6f24417, type: 3}
+  panelClose: {fileID: 8300000, guid: 4e8e1147b5ab3bcb9a845656634b3e7a, type: 3}
+  pause: {fileID: 8300000, guid: c74a812934ee18a443405caccfe18031, type: 3}
+  resume: {fileID: 8300000, guid: 069a0dd89113d84f95b12f0ebcf36797, type: 3}
+  starCatch: {fileID: 8300000, guid: fe23e4a3527d4ccc93763f0e84d7e915, type: 3}
+  starMiss: {fileID: 8300000, guid: 706d4e08d922416bb61f4b8e522ba4dc, type: 3}
+  starSpawn: {fileID: 8300000, guid: 837eb3cc77a7487a0e05d48c14a92360, type: 3}
+  win: {fileID: 8300000, guid: ae3522c49f979b018998a9ed240de9e2, type: 3}
+  gameOver: {fileID: 8300000, guid: 753d7453738a9f2a944b16ca79ae8f11, type: 3}
+  scoreTick: {fileID: 8300000, guid: ef722ef9025af7aa213023e3dc1d845c, type: 3}
+  splashWhoosh: {fileID: 8300000, guid: a695126acd224c5fcad7537f13c00a5e, type: 3}
+  splashDing: {fileID: 8300000, guid: 1b970016fdf4f1e5331c5f7e34e9d11b, type: 3}
+  sfxVolume: 0.8
+  hoverVolume: 0.5

@@ -9,12 +9,13 @@ public class StarMovement : MonoBehaviour
 
     void Start()
     {
-        scoreManager = FindObjectOfType<ScoreManager>();
+        scoreManager = FindFirstObjectByType<ScoreManager>();
     }
 
     void Update()
     {
-        transform.Translate(Vector3.down * fallSpeed * Time.deltaTime);
+        // World space so the star's wobble rotation doesn't bend its fall
+        transform.Translate(Vector3.down * fallSpeed * Time.deltaTime, Space.World);
 
         if (transform.position.y < -6f)
         {

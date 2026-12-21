@@ -5,18 +5,26 @@ public class PauseController : MonoBehaviour
 {
     public GameObject pausePanel;
 
+    private CanvasGroup pauseCanvasGroup;
+
+    void Awake()
+    {
+        pauseCanvasGroup = JuiceFX.EnsureCanvasGroup(pausePanel);
+    }
 
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.Escape))
         {
+            JuiceSettings s = JuiceSettings.I;
             if (pausePanel.activeSelf)
             {
-                pausePanel.SetActive(false);
-                Time.timeScale = 1f;
+                if (s != null) SFX.Play(s.resume);
+                ClosePanel();
             }
             else
             {
+                if (s != null) SFX.Play(s.pause);
                 PauseGame();
             }
         }
@@ -24,8 +32,15 @@ public class PauseController : MonoBehaviour
 
     public void PauseGame()
     {
+        if (pausePanel.activeSelf) return;
+
         pausePanel.SetActive(true);
         Time.timeScale = 0f;
+
+        pauseCanvasGroup.DOKill();
+        pauseCanvasGroup.alpha = 0f;
+        pauseCanvasGroup.DOFade(1f, 0.25f).SetUpdate(true);
+        JuiceFX.StaggerIn(pausePanel.transform, 0.05f, 0.07f);
     }
 
     public void ResumeGame()
@@ -37,10 +52,17 @@ public class PauseController : MonoBehaviour
 
         resumeButton.DOPunchScale(Vector3.one * 0.15f, 0.3f, 5, 0.5f)
             .SetUpdate(true)
-            .OnComplete(() =>
-            {
-                pausePanel.SetActive(false);
-                Time.timeScale = 1f;
-            });
+            .OnComplete(ClosePanel);
+    }
+
+    void ClosePanel()
+    {
+        pauseCanvasGroup.DOKill();
+        pauseCanvasGroup.DOFade(0f, 0.18f).SetUpdate(true).OnComplete(() =>
+        {
+            pausePanel.SetActive(false);
+            pauseCanvasGroup.alpha = 1f;
+            Time.timeScale = 1f;
+        });
     }
 }

@@ -53,10 +53,17 @@ public class GameSettingsController : MonoBehaviour
             .DOScale(1, 0.3f)
             .SetEase(Ease.OutBack)
             .SetUpdate(true);
+
+        JuiceSettings juice = JuiceSettings.I;
+        if (juice != null) SFX.Play(juice.panelOpen, 0.5f);
+        JuiceFX.StaggerIn(settingsPanelTransform, 0.1f, 0.05f);
     }
 
     public void CloseSettings()
     {
+        JuiceSettings juice = JuiceSettings.I;
+        if (juice != null) SFX.Play(juice.panelClose, 0.5f);
+
         settingsCanvasGroup.DOKill();
         settingsPanelTransform.DOKill();
 
